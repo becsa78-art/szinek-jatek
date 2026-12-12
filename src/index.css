@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+    touch-action: manipulation;
+    background-color: #FFF9EE;
+  }
+}
+
+@keyframes gentle-wiggle {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  20% { transform: translate3d(-8px, 0, 0) rotate(-3deg); }
+  40% { transform: translate3d(8px, 0, 0) rotate(3deg); }
+  60% { transform: translate3d(-6px, 0, 0) rotate(-2deg); }
+  80% { transform: translate3d(6px, 0, 0) rotate(2deg); }
+}
+
+@keyframes tile-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes tile-shuffle-in {
+  0% { opacity: 0.72; transform: scale(0.91); }
+  65% { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes flash-fade {
+  0% { opacity: 0.55; }
+  100% { opacity: 0; }
+}
+
+@keyframes countdown-bar {
+  0% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+
+@keyframes star-burst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.35) rotate(0deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(var(--tx), var(--ty), 0) scale(1.15) rotate(110deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx), var(--ty), 0) scale(0.75) rotate(160deg);
+  }
+}
+
+@keyframes fade-up-in {
+  0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.animate-wiggle {
+  animation: gentle-wiggle 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-tile-pop {
+  animation: tile-pop 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-shuffle-in {
+  animation: tile-shuffle-in 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-flash-fade {
+  animation: flash-fade 0.32s ease-out forwards;
+}
+
+.animate-countdown-30s {
+  transform-origin: left center;
+  animation: countdown-bar 30s linear forwards;
+}
+
+.animate-star-burst {
+  animation: star-burst 0.85s ease-out forwards;
+}
+
+.animate-fade-up {
+  animation: fade-up-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wiggle,
+  .animate-tile-pop,
+  .animate-shuffle-in,
+  .animate-flash-fade,
+  .animate-star-burst,
+  .animate-fade-up {
+    animation: none;
+  }
+}
