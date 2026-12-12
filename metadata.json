@@ -1,0 +1,6 @@
+{
+  "name": "Színek és Állatok",
+  "description": "Szövegmentes, magyar nyelvű, hangos fejlesztő játék kisgyermekeknek színekkel és állatokkal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
